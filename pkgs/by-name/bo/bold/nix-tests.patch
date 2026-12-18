@@ -1,0 +1,6 @@
+--- a/test/macho.zig
++++ b/test/macho.zig
+@@ -1907,0 +1908,3 @@
++    // Clang 21 on AArch64 materializes this constant as immediates.
++    if (opts.is_nix) return skipTestStep(test_step);
++
