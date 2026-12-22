@@ -82,7 +82,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
           export YARN_ENABLE_TELEMETRY=0
         '';
       in
-
       {
         offline-test =
           runCommand "yarn-zpm-no-node-test" {
@@ -108,12 +107,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
           name = "yarn-zpm-fetch-test";
           hash = "sha256-2P7BT6D7HpGn4vazbHAJ9Jyc/2LcKrB4/yYzZTH97AM=";
           nativeBuildInputs = commonTestInputs;
+          env = finalAttrs.env;
           script =
             commonTestSetup
             + lib.optionalString stdenv.hostPlatform.isDarwin ''
               export DYLD_INSERT_LIBRARIES=${darwin.resolvconf-shim}/lib/resolvconf-shim.dylib
             ''
             + ''
+              export RUST_BACKTRACE=1
               yarn init --no-node-version
               yarn add express@5.3.0
               cp -r node_modules/express $out
