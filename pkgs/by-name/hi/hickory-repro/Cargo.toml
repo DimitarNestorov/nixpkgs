@@ -1,0 +1,12 @@
+[package]
+name = "hickory-repro"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hickory-resolver = "=0.26.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# Enables once_cell's std implementation via feature unification. Without this,
+# hickory-proto forces once_cell's `critical-section` feature and the link fails
+# on undefined `critical_section_1_0_acquire`/`release` symbols.
+once_cell = { version = "1", features = ["std"] }
